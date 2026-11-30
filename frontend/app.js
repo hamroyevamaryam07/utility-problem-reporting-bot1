@@ -1,5 +1,5 @@
 
-const API_URL = "https://utility-problem-reporting-bot1-1.onrender.com";
+const API_URL = "https://utility-problem-reporting-bot1-2.onrender.com";
 
 const tg = window.Telegram?.WebApp;
 
@@ -15,19 +15,6 @@ const submitButton = document.getElementById("submitButton");
 function showMessage(text, success = false) {
     message.textContent = text;
     message.style.color = success ? "green" : "red";
-}
-
-function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(
-            new Error("Rasmni o'qib bo'lmadi")
-        );
-
-        reader.readAsDataURL(file);
-    });
 }
 
 form.addEventListener("submit", async (event) => {
@@ -57,29 +44,21 @@ form.addEventListener("submit", async (event) => {
     submitButton.textContent = "Yuborilmoqda...";
 
     try {
-        let image = null;
+        const data = new FormData();
+
+        data.append("utility_type", utilityType);
+        data.append("address", address);
+        data.append("description", description);
 
         if (photo) {
-            image = await fileToBase64(photo);
+            data.append("image", photo);
         }
 
-        const payload = {
-            utility_type: utilityType,
-            address: address,
-            description: description,
-            latitude: null,
-            longitude: null,
-            image: image
-        };
-
         const response = await fetch(
-            API_URL + "/api/v1/reports/with-image",
+            `${API_URL}/api/v1/reports/with-image`,
             {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
+                body: data
             }
         );
 
@@ -87,30 +66,23 @@ form.addEventListener("submit", async (event) => {
 
         if (!response.ok) {
             throw new Error(
-                result.detail
-                    ? JSON.stringify(result.detail)
-                    : "Server xatosi: " + response.status
+                JSON.stringify(result.detail || result)
             );
         }
 
         showMessage(
-            "Murojaatingiz muvaffaqiyatli yuborildi! Raqam: #" +
-            (result.id ?? "qabul qilindi"),
+            "Murojaat muvaffaqiyatli yuborildi! Raqam: #" + result.id,
             true
         );
 
         form.reset();
 
-        if (tg) {
-            tg.HapticFeedback.notificationOccurred("success");
-        }
+        tg?.HapticFeedback?.notificationOccurred("success");
 
     } catch (error) {
         console.error("API xatosi:", error);
 
-        showMessage(
-            "Murojaat yuborilmadi: " + error.message
-        );
+        showMessage("Murojaat yuborilmadi: " + error.message);
 
     } finally {
         submitButton.disabled = false;
