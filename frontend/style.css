@@ -1,0 +1,104 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #172b43;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px;
+    background: #102b46;
+    color: white;
+}
+
+.logo {
+    font-size: 35px;
+}
+
+.header h2 {
+    margin: 0 0 5px;
+}
+
+.header p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+.container {
+    max-width: 520px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+.subtitle {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: 0;
+    border-radius: 10px;
+    background: #1464c5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+#message {
+    text-align: center;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 550px) {
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+}

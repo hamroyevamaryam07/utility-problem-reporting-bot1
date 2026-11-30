@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b46">
+    <title>Utility Problem Reporting</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">⚡</div>
+        <div>
+            <h2>Utility Service</h2>
+            <p>Muammolarni bizga xabar qiling</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Murojaat yuborish</h1>
+        <p class="subtitle">
+            Elektr, gaz yoki suv bilan bog‘liq muammolarni yuboring.
+        </p>
+
+        <form id="reportForm">
+
+            <label for="utility">Xizmat turini tanlang</label>
+            <select id="utility" required>
+                <option value="">Tanlang</option>
+                <option value="electricity">⚡ Elektr</option>
+                <option value="gas">🔥 Gaz</option>
+                <option value="water">💧 Suv</option>
+            </select>
+
+            <label for="fullName">F.I.Sh.</label>
+            <input id="fullName" type="text"
+                   placeholder="Ism va familiyangiz" required>
+
+            <label for="phone">Telefon raqam</label>
+            <input id="phone" type="tel"
+                   placeholder="+998 90 123 45 67" required>
+
+            <label for="address">Muammo manzili</label>
+            <textarea id="address" rows="2"
+                      placeholder="Viloyat, tuman, ko‘cha, uy"
+                      required></textarea>
+
+            <label for="description">Muammo haqida</label>
+            <textarea id="description" rows="4"
+                      placeholder="Muammoni batafsil yozing..."
+                      required></textarea>
+
+            <label for="photo">Muammo rasmini yuklang</label>
+            <input id="photo" type="file" accept="image/*">
+
+            <button id="submitButton" type="submit">
+                Murojaatni yuborish
+            </button>
+
+            <p id="message" role="status"></p>
+        </form>
+    </main>
+
+    <footer>
+        © Utility Problem Reporting
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
