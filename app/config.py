@@ -26,8 +26,7 @@ class Settings(BaseSettings):
     max_upload_mb: int = 8
 
     # Frontend manzili
-    cors_origins: str = "http://127.0.0.1:8000,http://localhost:8000"
-
+    cors_origins: str = "http://127.0.0.1:8000,http://localhost:8000,http://localhost:5173,https://frolicking-centaur-716c31.netlify.app"
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
