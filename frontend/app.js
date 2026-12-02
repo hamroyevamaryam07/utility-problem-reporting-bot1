@@ -20,13 +20,20 @@ function showMessage(text, success = false) {
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
     const utilityType = document.getElementById("utility").value;
     const address = document.getElementById("address").value.trim();
     const description = document.getElementById("description").value.trim();
     const photo = document.getElementById("photo").files[0];
 
-    if (!utilityType || !address || !description) {
+    if (!fullName || !phone || !utilityType || !address || !description) {
         showMessage("Barcha majburiy maydonlarni to'ldiring.");
+        return;
+    }
+
+    if (!tg || !tg.initData) {
+        showMessage("Iltimos, bot orqali ochilgan Telegram WebApp dan foydalaning.");
         return;
     }
 
@@ -44,8 +51,31 @@ form.addEventListener("submit", async (event) => {
     submitButton.textContent = "Yuborilmoqda...";
 
     try {
-        const data = new FormData();
+        const authResponse = await fetch(`${API_URL}/api/v1/auth/telegram`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                init_data: tg.initData,
+                full_name: fullName,
+                phone: phone
+            })
+        });
 
+        const authResult = await authResponse.json();
+
+        if (!authResponse.ok) {
+            throw new Error(authResult.detail || "Telegram orqali kirishda xatolik.");
+        }
+
+        const token = authResult.access_token;
+
+        if (!token) {
+            throw new Error("Server JWT token qaytarmadi.");
+        }
+
+        const data = new FormData();
         data.append("utility_type", utilityType);
         data.append("address", address);
         data.append("description", description);
@@ -54,20 +84,18 @@ form.addEventListener("submit", async (event) => {
             data.append("image", photo);
         }
 
-        const response = await fetch(
-            `${API_URL}/api/v1/reports/with-image`,
-            {
-                method: "POST",
-                body: data
-            }
-        );
+        const response = await fetch(`${API_URL}/api/v1/reports/with-image`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            },
+            body: data
+        });
 
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(
-                JSON.stringify(result.detail || result)
-            );
+            throw new Error(result.detail || "Murojaat yuborishda xatolik.");
         }
 
         showMessage(
@@ -76,14 +104,11 @@ form.addEventListener("submit", async (event) => {
         );
 
         form.reset();
-
-        tg?.HapticFeedback?.notificationOccurred("success");
+        tg.HapticFeedback?.notificationOccurred("success");
 
     } catch (error) {
         console.error("API xatosi:", error);
-
-        showMessage("Murojaat yuborilmadi: " + error.message);
-
+        showMessage("Xatolik: " + error.message);
     } finally {
         submitButton.disabled = false;
         submitButton.textContent = "Murojaatni yuborish";
