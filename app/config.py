@@ -18,6 +18,9 @@ class Settings(BaseSettings):
 
     admin_id: int = 0
 
+    # Murojaatlar yuboriladigan Telegram guruh ID
+    group_chat_id: int = -1005918798375
+
     bot_api_secret: str = "CHANGE_ME_BOT_SECRET"
 
     # Fayl yuklash sozlamalari
@@ -27,6 +30,7 @@ class Settings(BaseSettings):
 
     # Frontend manzili
     cors_origins: str = "http://127.0.0.1:8000,http://localhost:8000,http://localhost:5173,https://frolicking-centaur-716c31.netlify.app"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
